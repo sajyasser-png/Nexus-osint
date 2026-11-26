@@ -1,11 +1,84 @@
-<div align="center">
+# NEXUS OSINT — دليل التشغيل المحلي (Localhost) وصلاحيات الجهاز
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+منصة استخبارات رقمية (OSINT) وتحليل جنائي متكاملة، جاهزة للعمل **محلياً 100% على `http://localhost:3000`** مع **بوابة أذونات صارمة لكل مهمة** عند تعامل المحلل الذكي مع جهازك المحلي.
 
-  <h1>Built with AI Studio</h2>
+---
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## المتطلبات الأساسية للتشغيل المحلي
+- **Node.js** الإصدار `18` أو أحدث (يفضّل `20+`) مع `npm`.
+- **مفتاح Gemini API** (يمكن وضعه في `.env` أو إدخاله وتفعيله فورياً من داخل **"إعدادات النماذج"** في الواجهة).
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+---
 
-</div>
+## التشغيل السريع (خطوة واحدة)
+
+### الطريقة الموصى بها (Windows / macOS / Linux):
+```bash
+npm run local
+```
+
+### التشغيل ضمن روت أوبونتو (Ubuntu Root):
+لتثبيت كافة إصدارات وأدوات **Node.js الحديثة** (`Node 22 LTS`, `Node 24`, `NVM`, `tsx`, `typescript`, `vite`, `pm2`, `pnpm`, `nodemon`) وحزم المشروع في أي طرفية Ubuntu دفعة واحدة:
+```bash
+bash scripts/install-nodes-ubuntu.sh
+```
+وللتثبيت والتشغيل الفوري ضمن روت أوبونتو بأمر واحد:
+```bash
+bash ubuntu-root-setup.sh
+```
+> إذا كنت تشغّل المنصة على سيرفر Ubuntu بعيد كـ `root`، افتحها من جهازك عبر نفق SSH آمن حتى تبقى بوابة الأذونات المحلية فعالة:
+> ```bash
+> ssh -N -L 3000:127.0.0.1:3000 root@YOUR_UBUNTU_IP
+> ```
+> ثم افتح `http://localhost:3000` في متصفحك.
+
+### التشغيل في Termux (أندرويد):
+لتنزيل أهم الحزم الحديثة في Termux (`nodejs-lts`، `git`، `curl`، `openssl-tool`، `tsx`، `typescript`، `vite`، `pm2`، `pnpm` وحزم المشروع) وتشغيل المنصة على `http://localhost:3000`:
+```bash
+bash scripts/termux-setup.sh
+```
+
+### التثبيت التلقائي لباقي البيئات (Kali / Debian / Arch / Fedora / Alpine / openSUSE / macOS / WSL2 / Windows / Docker):
+- **Linux (Ubuntu, Kali, Parrot, Debian, Arch, BlackArch, Fedora, Alpine, openSUSE) & macOS & WSL2:**
+  ```bash
+  bash scripts/setup-all.sh --start
+  ```
+- **Windows (PowerShell / CMD):** شغّل `start-local.bat` أو:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1
+  ```
+- **Docker / Podman / OrbStack:**
+  ```bash
+  docker compose up --build
+  ```
+
+سيقوم المشغّل تلقائياً بما يلي:
+1. التحقق من Node.js وتثبيته عبر مدير حزم نظامك (`apt` / `pacman` / `dnf` / `apk` / `zypper` / `brew` / `winget` / `pkg`).
+2. إنشاء ملف `.env` من `.env.example` بصلاحية `600` إذا لم يكن موجوداً.
+3. تثبيت أدوات Node الحديثة وحزم المشروع (`npm install`).
+4. تشغيل الخادم الكامل + واجهة Vite على **`http://localhost:3000`**.
+
+---
+
+## إعداد متغيرات البيئة (`.env`)
+| المتغير | القيمة الافتراضية | الوصف |
+| :--- | :--- | :--- |
+| `GEMINI_API_KEY` | `MY_GEMINI_API_KEY` | مفتاح Gemini API للخادم (اختياري إذا أدخلت مفتاحك من الواجهة). |
+| `PORT` | `3000` | منفذ التشغيل المحلي. |
+| `HOST` | `127.0.0.1` | عنوان الاستماع المحلي (`127.0.0.1` للتشغيل المحلي الصرف). |
+| `APP_URL` | `http://localhost:3000` | رابط التطبيق المحلي. |
+| `NEXUS_LOCAL_AGENT_WORKSPACE` | مجلد المشروع | المسار الأساسي المصرّح للوكيل المحلي بالعمل ضمنه. |
+| `NEXUS_ENABLE_LOCAL_DEVICE_TOOLS` | `auto` | `auto` لتفعيل أدوات الجهاز حصراً على `localhost`، أو `false` لتعطيلها كلياً. |
+
+---
+
+## نظام الأذونات الصارم على الجهاز المحلي (Per-Task Permission Gate)
+
+عند تشغيل المنصة على **`localhost`** وتفعيل أداة **"صلاحيات الجهاز"**:
+1. **إذن مستقل لكل مهمة:** لا ينفّذ الوكيل أي قراءة محلية أو تعديل أو أمر على جهازك تلقائياً؛ بل يتوقف عن التنفيذ ويرسل **بطاقة طلب تصريح** تفاعلية داخل المحادثة.
+2. **معاينة التعديل قبل الكتابة:** قبل إنشاء أو تعديل أي ملف، يعرض الوكيل المسار الكامل ومعاينة الفروقات (`Diff Preview`) أو النص الكامل للأمر والمجلد الذي سيعمل داخله.
+3. **حماية المسارات والأسرار:**
+   - محصور داخل مجلد العمل أو المجلدات التي تضيفها يدوياً من نافذة **"التشغيل المحلي والأذونات"**.
+   - يمنع الوصول إلى ملفات `.env` ومفاتيح `SSH` / `.pem` / `.key` ومجلدات النظام الحرجة.
+   - عند نشر المنصة أو فتحها عبر رابط سحابي بعيد، تُعطَّل أدوات الجهاز المحلي بالكامل تلقائياً.
+4. **سجل تدقيق فوري (Audit Log):** تُسجَّل كل محاولة (موافقة / رفض / تنفيذ) في سجل المراقبة داخل نافذة التشغيل المحلي.

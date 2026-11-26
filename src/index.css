@@ -1,0 +1,311 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-accent-300: #6ee7b7;
+  --color-accent-400: #34d399;
+  --color-accent-500: #10b981;
+  --color-accent-600: #059669;
+}
+
+@layer base {
+  :root {
+    --app-height: 100vh;
+    --app-height: 100dvh;
+
+    /* Default Light Mode Neutral Scale (High-Contrast Ink & Clean Surfaces) */
+    --color-slate-950: #f8fafc;
+    --color-slate-900: #ffffff;
+    --color-slate-800: #dbe4ef;
+    --color-slate-700: #cbd5e1;
+    --color-slate-600: #64748b;
+    --color-slate-500: #64748b;
+    --color-slate-400: #475569;
+    --color-slate-300: #334155;
+    --color-slate-200: #1e293b;
+    --color-slate-100: #0f172a;
+    --color-slate-50: #020617;
+
+    /* WCAG AA Light-Mode Semantic Text & Indicator Tones */
+    --color-emerald-300: #047857;
+    --color-emerald-400: #059669;
+    --color-emerald-500: #047857;
+    --color-emerald-600: #065f46;
+
+    --color-cyan-300: #0e7490;
+    --color-cyan-400: #0891b2;
+    --color-cyan-500: #0e7490;
+
+    --color-rose-300: #be123c;
+    --color-rose-400: #e11d48;
+    --color-rose-500: #e11d48;
+
+    --color-amber-300: #b45309;
+    --color-amber-400: #d97706;
+    --color-amber-500: #b45309;
+
+    --color-indigo-300: #4338ca;
+    --color-indigo-400: #4f46e5;
+    --color-indigo-500: #4f46e5;
+
+    --color-violet-300: #6d28d9;
+    --color-violet-400: #7c3aed;
+    --color-violet-500: #7c3aed;
+
+    --color-purple-300: #7e22ce;
+    --color-purple-400: #9333ea;
+
+    --color-sky-300: #0369a1;
+    --color-sky-400: #0284c7;
+
+    /* Default Emerald Light Accent */
+    --color-accent-300: #065f46;
+    --color-accent-400: #059669;
+    --color-accent-500: #047857;
+    --color-accent-600: #065f46;
+    --ui-accent-fg: #ffffff;
+    --ui-grid-dot: #cbd5e1;
+  }
+
+  /* Dark Mode Base Scale */
+  html.dark {
+    --color-slate-950: #020617;
+    --color-slate-900: #0f172a;
+    --color-slate-800: #1e293b;
+    --color-slate-700: #334155;
+    --color-slate-600: #475569;
+    --color-slate-500: #64748b;
+    --color-slate-400: #94a3b8;
+    --color-slate-300: #cbd5e1;
+    --color-slate-200: #e2e8f0;
+    --color-slate-100: #f1f5f9;
+    --color-slate-50: #f8fafc;
+
+    --color-emerald-300: #6ee7b7;
+    --color-emerald-400: #34d399;
+    --color-emerald-500: #10b981;
+    --color-emerald-600: #059669;
+
+    --color-cyan-300: #67e8f9;
+    --color-cyan-400: #22d3ee;
+    --color-cyan-500: #06b6d4;
+
+    --color-rose-300: #fda4af;
+    --color-rose-400: #fb7185;
+    --color-rose-500: #f43f5e;
+
+    --color-amber-300: #fcd34d;
+    --color-amber-400: #fbbf24;
+    --color-amber-500: #f59e0b;
+
+    --color-indigo-300: #a5b4fc;
+    --color-indigo-400: #818cf8;
+    --color-indigo-500: #6366f1;
+
+    --color-violet-300: #c4b5fd;
+    --color-violet-400: #a78bfa;
+    --color-violet-500: #8b5cf6;
+
+    --color-purple-300: #d8b4fe;
+    --color-purple-400: #c084fc;
+
+    --color-sky-300: #7dd3fc;
+    --color-sky-400: #38bdf8;
+
+    --color-accent-300: #6ee7b7;
+    --color-accent-400: #34d399;
+    --color-accent-500: #10b981;
+    --color-accent-600: #059669;
+    --ui-accent-fg: #020617;
+    --ui-grid-dot: #1e293b;
+  }
+
+  /* ============================================================== */
+  /* Color Palette Themes (Dark & Light Synchronized Pairs)         */
+  /* ============================================================== */
+
+  /* 1. Midnight Blue */
+  html[data-color-theme="midnight"] {
+    --color-slate-950: #f3f6fc;
+    --color-slate-900: #ffffff;
+    --color-slate-800: #d5e0f2;
+    --color-slate-700: #b8c9e6;
+    --color-accent-300: #1e40af;
+    --color-accent-400: #3b82f6;
+    --color-accent-500: #2563eb;
+    --color-accent-600: #1d4ed8;
+    --ui-accent-fg: #ffffff;
+    --ui-grid-dot: #c3d2eb;
+  }
+
+  html.dark[data-color-theme="midnight"] {
+    --color-slate-950: #040917;
+    --color-slate-900: #0a152e;
+    --color-slate-800: #16274f;
+    --color-slate-700: #233a6e;
+    --color-slate-600: #486094;
+    --color-slate-500: #6981b3;
+    --color-slate-400: #93a8d1;
+    --color-accent-300: #93c5fd;
+    --color-accent-400: #60a5fa;
+    --color-accent-500: #2563eb;
+    --color-accent-600: #1d4ed8;
+    --ui-accent-fg: #ffffff;
+    --ui-grid-dot: #1a2d59;
+  }
+
+  /* 2. Crimson Alert */
+  html[data-color-theme="crimson"] {
+    --color-slate-950: #fdf7f8;
+    --color-slate-900: #ffffff;
+    --color-slate-800: #f0d5dc;
+    --color-slate-700: #e3b8c3;
+    --color-accent-300: #9f1239;
+    --color-accent-400: #f43f5e;
+    --color-accent-500: #e11d48;
+    --color-accent-600: #be123c;
+    --ui-accent-fg: #ffffff;
+    --ui-grid-dot: #e8c4cd;
+  }
+
+  html.dark[data-color-theme="crimson"] {
+    --color-slate-950: #110509;
+    --color-slate-900: #1d0a10;
+    --color-slate-800: #36131e;
+    --color-slate-700: #521d2d;
+    --color-slate-600: #7a4253;
+    --color-slate-500: #996172;
+    --color-slate-400: #bd8f9c;
+    --color-accent-300: #fda4af;
+    --color-accent-400: #fb7185;
+    --color-accent-500: #e11d48;
+    --color-accent-600: #be123c;
+    --ui-accent-fg: #ffffff;
+    --ui-grid-dot: #3a1520;
+  }
+
+  /* 3. Amber Sentinel */
+  html[data-color-theme="amber"] {
+    --color-slate-950: #faf9f6;
+    --color-slate-900: #ffffff;
+    --color-slate-800: #e6dfd3;
+    --color-slate-700: #d6cbb8;
+    --color-accent-300: #92400e;
+    --color-accent-400: #d97706;
+    --color-accent-500: #b45309;
+    --color-accent-600: #92400e;
+    --ui-accent-fg: #ffffff;
+    --ui-grid-dot: #dfd6c7;
+  }
+
+  html.dark[data-color-theme="amber"] {
+    --color-slate-950: #0c0a08;
+    --color-slate-900: #181410;
+    --color-slate-800: #2b231b;
+    --color-slate-700: #42362a;
+    --color-slate-600: #665848;
+    --color-slate-500: #877765;
+    --color-slate-400: #ad9d8c;
+    --color-accent-300: #fcd34d;
+    --color-accent-400: #fbbf24;
+    --color-accent-500: #f59e0b;
+    --color-accent-600: #d97706;
+    --ui-accent-fg: #0c0a08;
+    --ui-grid-dot: #2e251c;
+  }
+
+  /* 4. Cyber Violet */
+  html[data-color-theme="violet"] {
+    --color-slate-950: #f8f7fc;
+    --color-slate-900: #ffffff;
+    --color-slate-800: #e0daf3;
+    --color-slate-700: #ccc2ea;
+    --color-accent-300: #5b21b6;
+    --color-accent-400: #7c3aed;
+    --color-accent-500: #6d28d9;
+    --color-accent-600: #5b21b6;
+    --ui-accent-fg: #ffffff;
+    --ui-grid-dot: #d6ceee;
+  }
+
+  html.dark[data-color-theme="violet"] {
+    --color-slate-950: #080614;
+    --color-slate-900: #120e28;
+    --color-slate-800: #221b47;
+    --color-slate-700: #342969;
+    --color-slate-600: #57498c;
+    --color-slate-500: #786bad;
+    --color-slate-400: #9f94cf;
+    --color-accent-300: #c4b5fd;
+    --color-accent-400: #a78bfa;
+    --color-accent-500: #7c3aed;
+    --color-accent-600: #6d28d9;
+    --ui-accent-fg: #ffffff;
+    --ui-grid-dot: #241c4a;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: var(--app-height, 100dvh);
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-slate-950);
+    color: var(--color-slate-100);
+  }
+
+  html.density-compact {
+    font-size: 14.5px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-slate-500) 45%, transparent) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--color-slate-500) 45%, transparent);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in srgb, var(--color-slate-400) 70%, transparent);
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--color-accent-500) 75%, transparent);
+    outline-offset: 1px;
+  }
+}
+
+html.cyber-glow-active main {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-accent-500) 28%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

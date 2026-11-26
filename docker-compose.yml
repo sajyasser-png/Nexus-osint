@@ -1,0 +1,17 @@
+services:
+  nexus-osint:
+    build: .
+    container_name: nexus-osint-local
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      APP_URL: "http://localhost:3000"
+      NEXUS_ENABLE_LOCAL_DEVICE_TOOLS: "auto"
+    volumes:
+      - ./workspace:/app/nexus-osint/workspace
+    restart: unless-stopped

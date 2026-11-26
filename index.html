@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#020617" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="NEXUS OSINT" />
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>NEXUS OSINT - منصة الاستخبارات الرقمية وتتبع الحسابات والروابط</title>
+    <meta name="description" content="منصة احترافية متقدمة لتتبع الروابط، كشف التحويلات الخفية، تحليل الحسابات الرقمية والأسماء المستعارة، واستخراج البيانات الخفية مع الذكاء الاصطناعي." />
+    <meta property="og:title" content="NEXUS OSINT - منصة الاستخبارات الرقمية وتتبع الحسابات والروابط" />
+    <meta property="og:description" content="منصة احترافية متقدمة لتتبع الروابط، كشف التحويلات الخفية، تحليل الحسابات الرقمية والأسماء المستعارة، واستخراج البيانات الخفية مع الذكاء الاصطناعي." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('nexus_platform_settings');
+          var parsed = raw ? JSON.parse(raw) : {};
+          var mode = parsed.themeMode || 'auto';
+          var colorTheme = parsed.colorTheme || 'emerald';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = mode === 'auto' ? (prefersDark ? 'dark' : 'light') : mode;
+          var root = document.documentElement;
+          root.classList.toggle('dark', resolved === 'dark');
+          root.dataset.themeMode = resolved;
+          root.dataset.colorTheme = colorTheme;
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-slate-950 text-slate-100 antialiased font-['Readex_Pro',sans-serif] selection:bg-accent-500/30 selection:text-accent-300">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
